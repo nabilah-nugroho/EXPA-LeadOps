@@ -8,7 +8,16 @@ import type {
 } from '../types/expa';
 
 async function parseJson<T>(res: Response): Promise<T> {
-  const data = (await res.json()) as T & { error?: string };
+  const text = await res.text();
+  let data: (T & { error?: string }) | null = null;
+  try {
+    data = JSON.parse(text) as T & { error?: string };
+  } catch {
+    throw new Error(
+      `Backend API unavailable (${res.status}). Make sure the Express /api server is running and deployed.`
+    );
+  }
+
   if (!res.ok) {
     throw new Error(data.error || `Request failed with status ${res.status}`);
   }

@@ -17,7 +17,9 @@ interface PersistedState {
   mockQueueIndex: number;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'server', '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'expa-leadops-data')
+  : path.resolve(process.cwd(), 'server', '.data');
 const STATE_FILE = path.join(DATA_DIR, 'expa-state.json');
 
 export function normalizePhone(raw: string): string {
